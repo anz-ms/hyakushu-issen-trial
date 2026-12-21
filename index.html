@@ -844,7 +844,7 @@ function chapters(){
  const steps=arcs.map((a,i)=>'<i class="'+(cleared(i)?'lit':i===frontier()?'now':'')+'"></i>').join('')
  draw('chapters',chapterTag('物語　'+count+' / 10 章クリア')+'<div class="atlas"><h2>章を選ぶ</h2><div class="litPath" aria-hidden="true">'+steps+'</div><p>'+('体験版では第一章が遊べます。第二章からは製品版でどうぞ。')+(storageWarning?'<br>この環境では記録を保存できません。':'')+'</p><div class="arcGrid">'+arcs.map((a,i)=>{
   const j=journey[i],done=j.done.filter(Boolean).length
-  if(!available(i))return '<button disabled class="arcTile sealed" aria-label="'+a.num+'　'+arcs[i-1].num+'クリアで解放"><span>'+a.num+'</span><figure>'+lock+'</figure><div><strong>封印中</strong><small>'+arcs[i-1].num+'<wbr><span class="lockWhen">クリアで解放</span></small></div></button>'
+  if(!available(i))return '<button disabled class="arcTile sealed" aria-label="'+a.num+'　'+arcs[i-1].num+'クリアで解放"><span>'+a.num+'</span><figure>'+lock+'</figure><div><strong>封印中</strong><small><span class="lockWhen">製品版で遊べます</span></small></div></button>'
   return '<button class="arcTile '+(i===frontier()&&!j.clear?'selected':'')+'" onclick="enterArc('+i+')"><span>'+a.num+'</span>'+img(a.art)+'<div><strong>'+a.title+'</strong><small>'+a.regions[2]+'・'+a.foe+'</small><em>'+(j.clear?'✓ クリア':done===3?'勝負へ':done?'修行 '+done+'/3':j.resume||j.intro?'つづきから':'挑戦する')+'</em></div></button>'
  }).join('')+'</div></div>','inner voyage')
 }
